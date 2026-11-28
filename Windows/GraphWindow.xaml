@@ -1,0 +1,137 @@
+<Window x:Class="FlpExtractor.Windows.GraphWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Flpex — Sample Pack Graph"
+        Height="700" Width="920"
+        MinHeight="480" MinWidth="640"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource AmbientBackdropBrush}">
+
+    <Window.Resources>
+        <!-- Custom ProgressBar style for chart bars -->
+        <Style x:Key="ChartBar" TargetType="ProgressBar">
+            <Setter Property="Height" Value="22"/>
+            <Setter Property="Minimum" Value="0"/>
+            <Setter Property="Maximum" Value="100"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Border CornerRadius="6" Background="#14FFFFFF" ClipToBounds="True">
+                            <Border x:Name="PART_Indicator"
+                                    HorizontalAlignment="Left"
+                                    CornerRadius="6"
+                                    Background="{TemplateBinding Foreground}">
+                                <Border.Width>
+                                    <MultiBinding>
+                                        <MultiBinding.Converter>
+                                            <x:Null/>
+                                        </MultiBinding.Converter>
+                                    </MultiBinding>
+                                </Border.Width>
+                            </Border>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Active tab style -->
+        <Style x:Key="TabBtnActive" TargetType="Button">
+            <Setter Property="Background" Value="#1EFFFFFF"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#2EFFFFFF"/>
+            <Setter Property="Padding" Value="18,8"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="9"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Inactive tab style -->
+        <Style x:Key="TabBtnInactive" TargetType="Button" BasedOn="{StaticResource TabBtnActive}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#0EFFFFFF"/>
+                    <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ====== Header Glass Card ====== -->
+        <Border Grid.Row="0" Style="{StaticResource GlassCardStyle}" Padding="20,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Sample Pack Graph" FontSize="19" FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentBrush}"/>
+                    <TextBlock x:Name="ReportFileLabel" Text="No report loaded — click Load Report"
+                               FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,4,0,0"/>
+                    <TextBlock x:Name="MetaLabel" Text="" FontSize="11"
+                               Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="Load Report" Click="LoadReport_Click"
+                        VerticalAlignment="Center" Padding="16,8"/>
+            </Grid>
+        </Border>
+
+        <!-- ====== Tab Glass Bar ====== -->
+        <Border Grid.Row="2" Style="{StaticResource GlassBarStyle}" Padding="10,8">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="TabPacksBtn" Content="Sample Packs"
+                        Click="TabPacks_Click" Style="{StaticResource TabBtnActive}"/>
+                <Button x:Name="TabSamplesBtn" Content="Samples"
+                        Click="TabSamples_Click" Style="{StaticResource TabBtnInactive}"/>
+                <TextBlock x:Name="ChartSubtitle" VerticalAlignment="Center" Margin="14,0,0,0"
+                           FontSize="11" Foreground="{StaticResource TextMutedBrush}" FontStyle="Italic"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ====== Chart Glass Area ====== -->
+        <Border Grid.Row="4" Style="{StaticResource GlassCardStyle}" Padding="6">
+            <ScrollViewer x:Name="ChartScroll"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="ChartStack" Margin="18,14"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- ====== Status Glass Bar ====== -->
+        <Border Grid.Row="6" Style="{StaticResource GlassBarStyle}" Padding="14,9">
+            <TextBlock x:Name="StatusLabel" Foreground="{StaticResource TextMutedBrush}" FontSize="11"
+                       Text="Load a sample_packs_info report to view the chart."/>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <!-- The Backups folder holds older copies of the project; keep it out of the build. -->
+  <ItemGroup>
+    <Compile Remove="Backups[do not touch]\**\*.cs" />
+    <Page Remove="Backups[do not touch]\**\*.xaml" />
+    <ApplicationDefinition Remove="Backups[do not touch]\**\App.xaml" />
+    <None Remove="Backups[do not touch]\**\*" />
+    <Resource Remove="Backups[do not touch]\**\*" />
+    <EmbeddedResource Remove="Backups[do not touch]\**\*" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
+  </ItemGroup>
+
+</Project>

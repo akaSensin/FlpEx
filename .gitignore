@@ -1,0 +1,16 @@
+# .NET build output
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# User data and generated reports
+appearance.json
+history.json
+crash.log
+Extract/
+Bulk Info/
+
+# Historical project snapshots are not part of the active source tree
+Backups[[]do not touch[]]/
